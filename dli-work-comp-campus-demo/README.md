@@ -1,5 +1,7 @@
 # DLI Work Comp Campus Demo
 
+DISCLAIMER/PREFACE: Code incomplete. For full source code email me at akinjack123@gmail.com.
+
 Interview-ready **ASP.NET Core 8 + Angular 18** full-stack demo for the Minnesota IT Services / Department of Labor and Industry Full Stack Developer role supporting the **Work Comp Campus** system.
 
 This is a simplified workers' compensation case-management portal. It is not an official State of Minnesota or DLI application.
