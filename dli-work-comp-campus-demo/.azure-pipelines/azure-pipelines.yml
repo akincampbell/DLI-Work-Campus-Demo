@@ -1,0 +1,26 @@
+trigger:
+- main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+- task: UseDotNet@2
+  inputs:
+    packageType: sdk
+    version: 8.x
+
+- script: |
+    dotnet restore src/Dli.WorkCompCampus.Api/Dli.WorkCompCampus.Api.csproj
+    dotnet build src/Dli.WorkCompCampus.Api/Dli.WorkCompCampus.Api.csproj --configuration Release --no-restore
+  displayName: Build API
+
+- task: NodeTool@0
+  inputs:
+    versionSpec: 20.x
+
+- script: |
+    cd client/dli-workcomp-campus-ui
+    npm ci --legacy-peer-deps
+    npm run build
+  displayName: Build Angular UI
